@@ -9,6 +9,7 @@ import {
   FiUpload,
 } from "react-icons/fi";
 import { addBook, getBook } from "../apis/server";
+import ReviewSection from "../component/review";
 
 const Dashboard = () => {
   const [books, setBooks] = useState([]);
@@ -18,6 +19,8 @@ const Dashboard = () => {
   const [openDetailModal, setOpenDetailModal] = useState(false);
   const [openRequestDialog, setOpenRequestDialog] = useState(false);
   const [selectedBook, setSelectedBook] = useState(null);
+  const [showModal, setShowModal] = useState(false);
+  const token = sessionStorage.getItem("token");
   const [toast, setToast] = useState({
     show: false,
     message: "",
@@ -142,6 +145,10 @@ const Dashboard = () => {
     setSelectedBook(book);
     setOpenDetailModal(true);
   };
+  const handleReviewClick = (book) => {
+    // setSelectedBook(book);
+    setShowModal(true);
+  };
 
   return (
     <div className="min-h-screen max-w-7xl mx-auto bg-gray-50 p-4 md:p-8 w-full ">
@@ -180,6 +187,7 @@ const Dashboard = () => {
               onClick={() => handleBookClick(book)}
               className="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow cursor-pointer"
             >
+              <button onClick={() => handleReviewClick(book)}>Review</button>
               <div className="h-48 overflow-hidden">
                 <img
                   src={book.image || "https://via.placeholder.com/300x200"}
@@ -200,6 +208,24 @@ const Dashboard = () => {
               </div>
             </div>
           ))}
+        </div>
+      )}
+
+      {/* Book Review Modal */}
+      {showModal && selectedBook && (
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+          <div className="bg-white p-6 rounded w-full max-w-xl relative">
+            <button
+              className="absolute top-2 right-3 text-xl text-gray-600"
+              onClick={() => setShowModal(false)}
+            >
+              ✖
+            </button>
+            <h2 className="text-xl font-bold mb-2">{selectedBook.title}</h2>
+            <p className="text-gray-700 mb-4">{selectedBook.description}</p>
+            {/* Review Component */}
+            <ReviewSection bookId={selectedBook._id} />
+          </div>
         </div>
       )}
 
