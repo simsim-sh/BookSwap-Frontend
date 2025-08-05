@@ -43,6 +43,14 @@ export const getBook = async () => {
     return catchError(error);
   }
 };
+export const swapBook = async () => {
+  try {
+    const response = await axios.get(`${AUTH_URL}/get-swaps-history`);
+    return response.data;
+  } catch (error) {
+    return catchError(error);
+  }
+};
 
 
 export const submitReview = async (bookId, reviewData, token) => {

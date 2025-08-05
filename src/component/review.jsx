@@ -23,7 +23,7 @@ const ReviewSection = ({ bookId }) => {
     }
   };
 
-  console.log("reviews",reviews)
+  // console.log("reviews",reviews)
 
   const handleReviewSubmit = async () => {
     if (!rating || !comment)
